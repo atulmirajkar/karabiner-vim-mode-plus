@@ -30,7 +30,7 @@ Within NORMAL mode you can then move around with:
 | <code>e</code>                | Move cursor to next end of word                |
 | <code>b</code>                | Move cursor to previous start of word          |
 | <code>0</code>                | Move cursor to start of line (before any tabs) |
-| <code>^</code>                | Move cursor to start of line (after any tabs)  |
+| <code>^</code>                | Move cursor to first non-whitespace character   |
 | <code>$</code>                | Move cursor to end of line                     |
 | <code>g</code>,<code>g</code> | Move cursor to start of document               |
 | <code>G</code>                | Move cursor to end of document                 |
@@ -43,11 +43,12 @@ Combine those with <code>d</code>, <code>y</code> and <code>c</code> to delete (
 
 | key                                                                                           | action                                              |
 | --------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| <code>d</code>,<code>d</code> / <code>y</code>,<code>y</code> / <code>c</code>,<code>c</code> | Delete/yank/change the entire line                  |
-| <code>d</code>,<code>w</code> / <code>y</code>,<code>w</code> / <code>c</code>,<code>w</code> | Delete/yank/change to the next start of word        |
-| <code>d</code>,<code>e</code> / <code>y</code>,<code>e</code> / <code>c</code>,<code>e</code> | Delete/yank/change to the next end of word          |
-| <code>d</code>,<code>b</code> / ... / ...                                                     | Delete/yank/change to the previous start of word    |
-| ...                                                                                           | Ditto for all other navigation keys mentioned above |
+| <code>d</code>,<code>d</code> / <code>y</code>,<code>y</code> / <code>c</code>,<code>c</code>             | Delete/yank/change the entire line                  |
+| <code>d</code>,<code>w</code> / <code>y</code>,<code>w</code> / <code>c</code>,<code>w</code>             | Delete/yank/change to the next start of word        |
+| <code>d</code>,<code>e</code> / <code>y</code>,<code>e</code> / <code>c</code>,<code>e</code>             | Delete/yank/change to the next end of word          |
+| <code>d</code>,<code>b</code> / ... / ...                                                                 | Delete/yank/change to the previous start of word    |
+| <code>d</code>,<code>i</code>,<code>w</code> / <code>y</code>,<code>i</code>,<code>w</code> / <code>c</code>,<code>i</code>,<code>w</code> | Delete/yank/change the word under cursor (requires Hammerspoon) |
+| ...                                                                                                       | Ditto for all other navigation keys mentioned above |
 
 Also:
 
@@ -65,8 +66,8 @@ To exit NORMAL mode at specific locations:
 
 | key            | action                                          |
 | -------------- | ----------------------------------------------- |
-| <code>i</code> | Exit NORMAL mode at the cursor                  |
-| <code>I</code> | Exit NORMAL mode at the start of the line       |
+| <code>i</code> | Exit NORMAL mode at the cursor                              |
+| <code>I</code> | Exit NORMAL mode at the first non-whitespace character      |
 | <code>a</code> | Exit NORMAL mode at the cursor                  |
 | <code>A</code> | Exit NORMAL mode at the end of the line         |
 | <code>o</code> | Exit NORMAL mode on a new line below the cursor |
@@ -117,9 +118,37 @@ From within NORMAL mode you can switch to VISUAL LINE mode with <code>Shift</cod
 
 ## 2. Setting up
 
+### 2.1 Karabiner
+
 1. Install Karabiner. (I used [this Homebrew cask](https://formulae.brew.sh/cask/karabiner-elements) through `brew cask install karabiner-elements`.)
-2. Import this complex modification straight into Karabiner through this link:
+2. Install `jq` (needed for the sync script): `brew install jq`
+3. Import this complex modification straight into Karabiner through this link:
 
    <a href="karabiner://karabiner/assets/complex_modifications/import?url=https://raw.githubusercontent.com/atulmirajkar/karabiner-vim-mode-plus/refs/heads/master/vim_mode_plus.json" target="_blank">karabiner://karabiner/assets/complex_modifications/import?url=https://raw.githubusercontent.com/atulmirajkar/karabiner-vim-mode-plus/refs/heads/master/vim_mode_plus.json</a>
 
    (You might have to copy and paste it into your browser's address bar if your browser does not render it as a clickable link.)
+
+After making changes to `vim_mode_plus.json`, sync them to Karabiner without touching the UI:
+
+```bash
+bash sync_karabiner.sh           # apply changes
+bash sync_karabiner.sh --dry-run # preview rules that will be replaced
+```
+
+Karabiner reloads automatically when its config file changes.
+
+### 2.2 Hammerspoon (required for `^`, `Shift+I`, `diw`, `yiw`, `ciw`)
+
+Some commands need to read the actual text content of the focused element to compute precise cursor positions. This is handled by [Hammerspoon](https://www.hammerspoon.org/) via its accessibility API.
+
+```bash
+# 1. Install Hammerspoon
+brew install --cask hammerspoon
+
+# 2. Copy config to ~/.hammerspoon
+bash install.sh
+```
+
+After the first install:
+- Launch Hammerspoon from Applications
+- Go to **System Settings → Privacy & Security → Accessibility** and grant access to Hammerspoon
