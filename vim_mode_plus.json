@@ -158,6 +158,426 @@
         {
           "type": "basic",
           "from": {
+            "key_code": "escape",
+            "modifiers": {
+              "optional": []
+            }
+          },
+          "to": [
+            {
+              "set_variable": {
+                "name": "vf_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vF_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vt_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vT_pressed",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": []
+            },
+            {
+              "name": "vim_mode",
+              "type": "variable_if",
+              "value": 1
+            },
+            {
+              "name": "vf_pressed",
+              "type": "variable_if",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "open_bracket",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": []
+            }
+          },
+          "to": [
+            {
+              "set_variable": {
+                "name": "vf_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vF_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vt_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vT_pressed",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": []
+            },
+            {
+              "name": "vim_mode",
+              "type": "variable_if",
+              "value": 1
+            },
+            {
+              "name": "vf_pressed",
+              "type": "variable_if",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "escape",
+            "modifiers": {
+              "optional": []
+            }
+          },
+          "to": [
+            {
+              "set_variable": {
+                "name": "vf_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vF_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vt_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vT_pressed",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": []
+            },
+            {
+              "name": "vim_mode",
+              "type": "variable_if",
+              "value": 1
+            },
+            {
+              "name": "vF_pressed",
+              "type": "variable_if",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "open_bracket",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": []
+            }
+          },
+          "to": [
+            {
+              "set_variable": {
+                "name": "vf_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vF_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vt_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vT_pressed",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": []
+            },
+            {
+              "name": "vim_mode",
+              "type": "variable_if",
+              "value": 1
+            },
+            {
+              "name": "vF_pressed",
+              "type": "variable_if",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "escape",
+            "modifiers": {
+              "optional": []
+            }
+          },
+          "to": [
+            {
+              "set_variable": {
+                "name": "vf_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vF_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vt_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vT_pressed",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": []
+            },
+            {
+              "name": "vim_mode",
+              "type": "variable_if",
+              "value": 1
+            },
+            {
+              "name": "vt_pressed",
+              "type": "variable_if",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "open_bracket",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": []
+            }
+          },
+          "to": [
+            {
+              "set_variable": {
+                "name": "vf_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vF_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vt_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vT_pressed",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": []
+            },
+            {
+              "name": "vim_mode",
+              "type": "variable_if",
+              "value": 1
+            },
+            {
+              "name": "vt_pressed",
+              "type": "variable_if",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "escape",
+            "modifiers": {
+              "optional": []
+            }
+          },
+          "to": [
+            {
+              "set_variable": {
+                "name": "vf_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vF_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vt_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vT_pressed",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": []
+            },
+            {
+              "name": "vim_mode",
+              "type": "variable_if",
+              "value": 1
+            },
+            {
+              "name": "vT_pressed",
+              "type": "variable_if",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "open_bracket",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": []
+            }
+          },
+          "to": [
+            {
+              "set_variable": {
+                "name": "vf_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vF_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vt_pressed",
+                "value": 0
+              }
+            },
+            {
+              "set_variable": {
+                "name": "vT_pressed",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": []
+            },
+            {
+              "name": "vim_mode",
+              "type": "variable_if",
+              "value": 1
+            },
+            {
+              "name": "vT_pressed",
+              "type": "variable_if",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
             "key_code": "f",
             "modifiers": {
               "optional": []
@@ -171,19 +591,6 @@
               }
             }
           ],
-          "to_delayed_action": {
-            "to_if_invoked": [
-              {
-                "set_variable": {
-                  "name": "vf_pressed",
-                  "value": 0
-                }
-              }
-            ]
-          },
-          "parameters": {
-            "basic.to_delayed_action_delay_milliseconds": 500
-          },
           "conditions": [
             {
               "type": "frontmost_application_unless",
@@ -3743,19 +4150,6 @@
               }
             }
           ],
-          "to_delayed_action": {
-            "to_if_invoked": [
-              {
-                "set_variable": {
-                  "name": "vF_pressed",
-                  "value": 0
-                }
-              }
-            ]
-          },
-          "parameters": {
-            "basic.to_delayed_action_delay_milliseconds": 500
-          },
           "conditions": [
             {
               "type": "frontmost_application_unless",
@@ -7313,19 +7707,6 @@
               }
             }
           ],
-          "to_delayed_action": {
-            "to_if_invoked": [
-              {
-                "set_variable": {
-                  "name": "vt_pressed",
-                  "value": 0
-                }
-              }
-            ]
-          },
-          "parameters": {
-            "basic.to_delayed_action_delay_milliseconds": 500
-          },
           "conditions": [
             {
               "type": "frontmost_application_unless",
@@ -10885,19 +11266,6 @@
               }
             }
           ],
-          "to_delayed_action": {
-            "to_if_invoked": [
-              {
-                "set_variable": {
-                  "name": "vT_pressed",
-                  "value": 0
-                }
-              }
-            ]
-          },
-          "parameters": {
-            "basic.to_delayed_action_delay_milliseconds": 500
-          },
           "conditions": [
             {
               "type": "frontmost_application_unless",
@@ -14447,6 +14815,144 @@
         {
           "type": "basic",
           "from": {
+            "key_code": "escape",
+            "modifiers": {
+              "optional": []
+            }
+          },
+          "to": [
+            {
+              "set_variable": {
+                "name": "vi_pressed",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": []
+            },
+            {
+              "name": "visual_mode",
+              "type": "variable_if",
+              "value": 1
+            },
+            {
+              "name": "vi_pressed",
+              "type": "variable_if",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "open_bracket",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": []
+            }
+          },
+          "to": [
+            {
+              "set_variable": {
+                "name": "vi_pressed",
+                "value": 0
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": []
+            },
+            {
+              "name": "visual_mode",
+              "type": "variable_if",
+              "value": 1
+            },
+            {
+              "name": "vi_pressed",
+              "type": "variable_if",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "w",
+            "modifiers": {
+              "optional": []
+            }
+          },
+          "to": [
+            {
+              "set_variable": {
+                "name": "vi_pressed",
+                "value": 0
+              }
+            },
+            {
+              "shell_command": "open -g 'hammerspoon://vim?cmd=viw'"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": []
+            },
+            {
+              "name": "visual_mode",
+              "type": "variable_if",
+              "value": 1
+            },
+            {
+              "name": "vi_pressed",
+              "type": "variable_if",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "i",
+            "modifiers": {
+              "optional": []
+            }
+          },
+          "to": [
+            {
+              "set_variable": {
+                "name": "vi_pressed",
+                "value": 1
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": []
+            },
+            {
+              "name": "visual_mode",
+              "type": "variable_if",
+              "value": 1
+            },
+            {
+              "name": "vi_pressed",
+              "type": "variable_unless",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
             "key_code": "v",
             "modifiers": {
               "optional": []
@@ -16423,17 +16929,7 @@
               }
             },
             {
-              "key_code": "right_arrow",
-              "modifiers": [
-                "left_shift",
-                "left_alt"
-              ]
-            },
-            {
-              "key_code": "x",
-              "modifiers": [
-                "left_command"
-              ]
+              "shell_command": "open -g 'hammerspoon://vim?cmd=de'"
             }
           ],
           "conditions": [
@@ -16475,31 +16971,7 @@
               }
             },
             {
-              "key_code": "right_arrow",
-              "modifiers": [
-                "left_shift",
-                "left_alt"
-              ]
-            },
-            {
-              "key_code": "right_arrow",
-              "modifiers": [
-                "left_shift",
-                "left_alt"
-              ]
-            },
-            {
-              "key_code": "left_arrow",
-              "modifiers": [
-                "left_shift",
-                "left_alt"
-              ]
-            },
-            {
-              "key_code": "x",
-              "modifiers": [
-                "left_command"
-              ]
+              "shell_command": "open -g 'hammerspoon://vim?cmd=dw'"
             }
           ],
           "conditions": [
@@ -16541,17 +17013,7 @@
               }
             },
             {
-              "key_code": "left_arrow",
-              "modifiers": [
-                "left_shift",
-                "left_alt"
-              ]
-            },
-            {
-              "key_code": "x",
-              "modifiers": [
-                "left_command"
-              ]
+              "shell_command": "open -g 'hammerspoon://vim?cmd=db'"
             }
           ],
           "conditions": [
@@ -17239,17 +17701,7 @@
               }
             },
             {
-              "key_code": "right_arrow",
-              "modifiers": [
-                "left_shift",
-                "left_alt"
-              ]
-            },
-            {
-              "key_code": "c",
-              "modifiers": [
-                "left_command"
-              ]
+              "shell_command": "open -g 'hammerspoon://vim?cmd=ye'"
             }
           ],
           "conditions": [
@@ -17291,31 +17743,7 @@
               }
             },
             {
-              "key_code": "right_arrow",
-              "modifiers": [
-                "left_shift",
-                "left_alt"
-              ]
-            },
-            {
-              "key_code": "right_arrow",
-              "modifiers": [
-                "left_shift",
-                "left_alt"
-              ]
-            },
-            {
-              "key_code": "left_arrow",
-              "modifiers": [
-                "left_shift",
-                "left_alt"
-              ]
-            },
-            {
-              "key_code": "c",
-              "modifiers": [
-                "left_command"
-              ]
+              "shell_command": "open -g 'hammerspoon://vim?cmd=yw'"
             }
           ],
           "conditions": [
@@ -17357,17 +17785,7 @@
               }
             },
             {
-              "key_code": "left_arrow",
-              "modifiers": [
-                "left_shift",
-                "left_alt"
-              ]
-            },
-            {
-              "key_code": "c",
-              "modifiers": [
-                "left_command"
-              ]
+              "shell_command": "open -g 'hammerspoon://vim?cmd=yb'"
             }
           ],
           "conditions": [
@@ -18080,17 +18498,7 @@
               }
             },
             {
-              "key_code": "right_arrow",
-              "modifiers": [
-                "left_shift",
-                "left_alt"
-              ]
-            },
-            {
-              "key_code": "x",
-              "modifiers": [
-                "left_command"
-              ]
+              "shell_command": "open -g 'hammerspoon://vim?cmd=ce'"
             },
             {
               "set_variable": {
@@ -18144,31 +18552,7 @@
               }
             },
             {
-              "key_code": "right_arrow",
-              "modifiers": [
-                "left_shift",
-                "left_alt"
-              ]
-            },
-            {
-              "key_code": "right_arrow",
-              "modifiers": [
-                "left_shift",
-                "left_alt"
-              ]
-            },
-            {
-              "key_code": "left_arrow",
-              "modifiers": [
-                "left_shift",
-                "left_alt"
-              ]
-            },
-            {
-              "key_code": "x",
-              "modifiers": [
-                "left_command"
-              ]
+              "shell_command": "open -g 'hammerspoon://vim?cmd=cw'"
             },
             {
               "set_variable": {
@@ -18222,17 +18606,7 @@
               }
             },
             {
-              "key_code": "left_arrow",
-              "modifiers": [
-                "left_shift",
-                "left_alt"
-              ]
-            },
-            {
-              "key_code": "x",
-              "modifiers": [
-                "left_command"
-              ]
+              "shell_command": "open -g 'hammerspoon://vim?cmd=cb'"
             },
             {
               "set_variable": {
@@ -19180,10 +19554,7 @@
           },
           "to": [
             {
-              "key_code": "right_arrow",
-              "modifiers": [
-                "left_alt"
-              ]
+              "shell_command": "open -g 'hammerspoon://vim?cmd=e'"
             }
           ],
           "conditions": [
@@ -19208,22 +19579,7 @@
           },
           "to": [
             {
-              "key_code": "right_arrow",
-              "modifiers": [
-                "left_alt"
-              ]
-            },
-            {
-              "key_code": "right_arrow",
-              "modifiers": [
-                "left_alt"
-              ]
-            },
-            {
-              "key_code": "left_arrow",
-              "modifiers": [
-                "left_alt"
-              ]
+              "shell_command": "open -g 'hammerspoon://vim?cmd=w'"
             }
           ],
           "conditions": [
@@ -19248,10 +19604,7 @@
           },
           "to": [
             {
-              "key_code": "left_arrow",
-              "modifiers": [
-                "left_alt"
-              ]
+              "shell_command": "open -g 'hammerspoon://vim?cmd=b'"
             }
           ],
           "conditions": [
@@ -19528,6 +19881,76 @@
             {
               "name": "vim_mode",
               "type": "variable_if",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "semicolon",
+            "modifiers": {
+              "optional": []
+            }
+          },
+          "to": [
+            {
+              "shell_command": "open -g 'hammerspoon://vim?cmd=semicolon'"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": []
+            },
+            {
+              "name": "vim_mode",
+              "type": "variable_if",
+              "value": 1
+            },
+            {
+              "name": "visual_mode",
+              "type": "variable_unless",
+              "value": 1
+            },
+            {
+              "name": "visual_line_mode",
+              "type": "variable_unless",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "comma",
+            "modifiers": {
+              "optional": []
+            }
+          },
+          "to": [
+            {
+              "shell_command": "open -g 'hammerspoon://vim?cmd=comma'"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": []
+            },
+            {
+              "name": "vim_mode",
+              "type": "variable_if",
+              "value": 1
+            },
+            {
+              "name": "visual_mode",
+              "type": "variable_unless",
+              "value": 1
+            },
+            {
+              "name": "visual_line_mode",
+              "type": "variable_unless",
               "value": 1
             }
           ]
@@ -24279,7 +24702,11 @@
           "from": {
             "any": "key_code",
             "modifiers": {
-              "optional": []
+              "optional": [
+                "left_shift",
+                "right_shift",
+                "caps_lock"
+              ]
             }
           },
           "to": [
