@@ -104,6 +104,75 @@ local function findWordBounds(value, pos)
     return wStart, wEnd
 end
 
+-- Returns (start, end) — 0-indexed inclusive — of the inner content between the
+-- nearest enclosing delimiter pair around pos.
+-- For quotes (open==close): simple backward/forward scan.
+-- For bracket pairs: depth-tracking so nesting is handled correctly.
+local function findInnerDelimiter(value, pos, open, close)
+    local len = #value
+    -- pos is 0-indexed; 1-indexed cursor char is pos+1
+
+    local openPos1, closePos1  -- 1-indexed positions of the delimiter chars
+
+    if open == close then
+        -- Search backward from cursor (inclusive) for the opening quote
+        for i = pos + 1, 1, -1 do
+            if value:sub(i, i) == open then openPos1 = i; break end
+        end
+        if not openPos1 then return nil end
+        -- Search forward from just after opening quote for the closing quote
+        for i = openPos1 + 1, len do
+            if value:sub(i, i) == close then closePos1 = i; break end
+        end
+    else
+        -- Search backward with depth tracking for opening bracket
+        local depth = 0
+        for i = pos + 1, 1, -1 do
+            local c = value:sub(i, i)
+            if c == close then
+                depth = depth + 1
+            elseif c == open then
+                if depth == 0 then openPos1 = i; break
+                else depth = depth - 1 end
+            end
+        end
+        if not openPos1 then return nil end
+        -- Search forward with depth tracking for closing bracket
+        depth = 0
+        for i = openPos1 + 1, len do
+            local c = value:sub(i, i)
+            if c == open then
+                depth = depth + 1
+            elseif c == close then
+                if depth == 0 then closePos1 = i; break
+                else depth = depth - 1 end
+            end
+        end
+    end
+
+    if not openPos1 or not closePos1 then return nil end
+    if openPos1 + 1 > closePos1 - 1 then return nil end  -- empty content
+
+    -- Inner content (0-indexed): openPos1 is 1-indexed open delimiter,
+    -- so inner start = openPos1 (0-indexed), inner end = closePos1-2 (0-indexed)
+    return openPos1, closePos1 - 2
+end
+
+-- op: 'd'=delete, 'y'=yank, 'c'=change (vim_mode=0 by Karabiner), 'v'=visual select
+function M.innerDelim(op, open, close)
+    local el, value, range = getElement()
+    if not el then return end
+    local s, e = findInnerDelimiter(value, range.location, open, close)
+    if not s then return end
+    if op == 'y' then
+        hs.pasteboard.setContents(value:sub(s + 1, e + 1))
+    else
+        el:setAttributeValue("AXSelectedTextRange", {location=s, length=e - s + 1})
+        if op == 'd' or op == 'c' then hs.eventtap.keyStroke({}, "delete") end
+        -- op == 'v': just select, visual_mode stays active via Karabiner state
+    end
+end
+
 -- Returns 0-indexed target position, or nil if char not found on the line.
 local function doSearch(value, pos, char, forward, inclusive)
     local lineStart = findLineStart(value, pos)
@@ -269,6 +338,24 @@ function M.viw()
     if not el then selectWordFallback(); return end
     local wStart, wEnd = findWordBounds(value, range.location)
     axSelect(el, wStart, wEnd - wStart)
+end
+
+-- ── operator + t{char} ──────────────────────────────────────────────────────
+
+-- op: 'd'=delete, 'y'=yank, 'c'=change (vim_mode=0 by Karabiner), 'v'=visual select
+function M.operatorToChar(op, char)
+    local el, value, range = getElement()
+    if not el then return end
+    local pos = range.location
+    local target = doSearch(value, pos, char, true, false)  -- t-motion: exclusive, forward
+    if not target then return end
+    if op == 'y' then
+        hs.pasteboard.setContents(value:sub(pos + 1, target + 1))
+    else
+        el:setAttributeValue("AXSelectedTextRange", {location=pos, length=target - pos + 1})
+        if op == 'd' or op == 'c' then hs.eventtap.keyStroke({}, "delete") end
+        -- op == 'v': just select
+    end
 end
 
 -- ── character search ─────────────────────────────────────────────────────────
